@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi Bacchu 💖</title>
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at top left, #ffb6c1, #ff69b4, #ff1493);
+  overflow: hidden;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  color: white;
+}
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.active { display: flex; }
+h1, h2 {
+  margin: 20px;
+  animation: fadeIn 2s ease-in-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+button {
+  background: #fff;
+  color: #ff1493;
+  font-size: 20px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 0 10px #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #fff;
+}
+.heart, .balloon {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp 8s infinite;
+}
+.heart { color: #ff69b4; font-size: 25px; }
+.balloon { color: #fff; font-size: 20px; }
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0); opacity: 1; }
+  to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+.envelope {
+  width: 120px;
+  height: 80px;
+  background: #fff;
+  position: relative;
+  margin-top: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #fff;
+  transition: transform 1s;
+}
+.envelope::before {
+  content: "";
+  position: absolute;
+  width: 0; height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 40px solid #ff1493;
+  top: -40px; left: 0;
+}
+.opened { transform: rotateX(180deg); }
+</style>
+</head>
+<body>
+<div class="page active" id="page1">
+  <h1>Hi Bacchu 💖</h1>
+  <h2>Tap “Hey” to open your surprise 💌</h2>
+  <div class="envelope" id="envelope"></div>
+  <button onclick="openEnvelope()">Hey 💗</button>
+</div>
+<div class="page" id="page2">
+  <h1>Every moment with you feels like magic ✨</h1>
+  <h2>Badalti duniya mein, tu hi toh meri constant hai 💫</h2>
+  <button onclick="nextPage(3)">Next 💞</button>
+</div>
+<div class="page" id="page3">
+  <h1>Situation will become tough to survive…</h1>
+  <h2>But we’ll be together always 🫶</h2>
+  <button onclick="nextPage(4)">Next 💋</button>
+</div>
+<div class="page" id="page4">
+  <h1>Tum bas pehle jaisi bacchu ban jao 🥹💗</h1>
+  <h2>Jo mujhse sab share karti thi aur khul ke pyaar karti thi 💞</h2>
+  <button onclick="nextPage(5)">Next 💌</button>
+</div>
+<div class="page" id="page5">
+  <h1>I loveeeeee youuuuu 💗🧿✨👀 🫂 💋 betuuuuu 🙃🥹💌</h1>
+</div>
+<script>
+const hearts = ['❤️','💖','💗','💓','💕','💞','💘','🎈'];
+for (let i = 0; i < 30; i++) {
+  const el = document.createElement('div');
+  el.className = Math.random() > 0.5 ? 'heart' : 'balloon';
+  el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.animationDelay = Math.random() * 8 + 's';
+  document.body.appendChild(el);
+}
+function openEnvelope() {
+  document.getElementById('envelope').classList.add('opened');
+  setTimeout(() => nextPage(2), 1200);
+}
+function nextPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+}
+</script>
+</body>
+</html>
